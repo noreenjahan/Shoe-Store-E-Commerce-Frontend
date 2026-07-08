@@ -10,6 +10,7 @@ const ShoeModel = ({ modelPath, modelScale }: ShoeModelProps) => {
   return (
     <Center>
       <primitive object={scene} scale={modelScale} />
+      
     </Center>
   )
 }
