@@ -1,11 +1,12 @@
 import type { Product } from "../types/product";
-
+import { Link } from "react-router-dom";
 interface ProductCardProps {
   product: Product;
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
   return (
+    <Link to={`/product/${product.id}`}>
     <div className="w-full max-w-sm rounded-3xl bg-white p-4 m-4 mt-10 sm:p-5 flex flex-col justify-between shadow-lg">
       {/* Top */}
       <div className="flex justify-end mb-4">
@@ -67,6 +68,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </button>
       </div>
     </div>
+    </Link>
   );
 };
 

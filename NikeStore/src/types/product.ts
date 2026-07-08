@@ -6,5 +6,7 @@ export interface Product{
     sizes : number[]
     colors : string[]
     stock : number
+    modelPath: string
+    modelScale: number
 }
 
