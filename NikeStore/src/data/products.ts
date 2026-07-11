@@ -29,7 +29,7 @@ export const sampleProducts: Product[] = [
         price: 95,
         image: "https://static.nike.com/a/images/w_1280,q_auto,f_auto/d8097ab9-9b7f-4677-8544-89c6ad63c6d7/womens-air-max-90-rosesmoke-grey-release-date.jpg",
         sizes: [7, 8, 9],
-        colors: ["pink", "white","pink"],
+        colors: ["black", "white","pink"],
         stock: 10,
         modelPath: "/models/nike_pink.glb",
         modelScale: 30,

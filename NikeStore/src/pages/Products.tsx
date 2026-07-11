@@ -2,7 +2,7 @@ import ProductCatalog from '../components/ProductCatalog'
 
 const Products = () => {
   return (
-    <div>
+    <div className='bg-gray-100 '>
       <ProductCatalog />
     </div>
   )

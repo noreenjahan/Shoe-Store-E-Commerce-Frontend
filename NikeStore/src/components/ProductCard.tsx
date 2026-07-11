@@ -1,12 +1,41 @@
 import type { Product } from "../types/product";
 import { Link } from "react-router-dom";
-
+import {useCart} from "../context/CartContext";
 interface ProductCardProps {
   product: Product;
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  return (
+  const {sendMessage} = useCart();
+
+  const handleBuyNow = async (e: React.MouseEvent) => {
+  e.preventDefault()
+
+  const cartItem = {
+    productId: product.id,
+    name: product.name,
+    price: product.price,
+    size: product.sizes[0],
+    color: product.colors[0],
+    quantity: 1,
+  }
+sendMessage({ type: 'ADD_ITEM', payload: cartItem })
+
+try {
+    const response = await fetch('/api/cart/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cartItem),
+    })
+ if (response.ok) {
+    const result = await response.json()
+    console.log('Add to cart response:', result)
+  }
+} catch (error) {
+  console.error('Add to cart request failed entirely:', error)
+}
+  }  
+return (
     <Link to={`/product/${product.id}`}>
       <div className="w-full max-w-sm mx-auto rounded-3xl bg-white p-4 sm:p-5 flex flex-col justify-between shadow-lg">
         {/* Top */}
@@ -64,11 +93,14 @@ const ProductCard = ({ product }: ProductCardProps) => {
             </p>
           </div>
 
-          <button className="w-full sm:w-auto bg-lime-400 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-900 active:scale-95 transition">
+          <button 
+            onClick={handleBuyNow}
+            className="w-full sm:w-auto bg-lime-400 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-900 active:scale-95 transition">
             Buy Now
           </button>
         </div>
       </div>
+      
     </Link>
   );
 };

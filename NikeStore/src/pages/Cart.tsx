@@ -1,8 +1,56 @@
+import { useCart } from '../context/CartContext'
+
 const Cart = () => {
+  const { items, total, sendMessage } = useCart()
+
+  const handleRemove = (productId: string) => {
+    sendMessage({ type: 'REMOVE_ITEM', payload: { productId } })
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="p-8">
+        <h1 className="text-2xl font-bold text-gray-900">Your Cart</h1>
+        <p className="text-gray-400 mt-2">Cart is empty.</p>
+      </div>
+    )
+  }
+
   return (
-    <div className="p-8 text-white">
-      <h1 className="text-2xl font-bold text-black">Your Cart....</h1>
-      <p className="text-gray-400 mt-2">Cart is empty.</p>
+    <div className="p-8">
+      <h1 className="text-2xl font-bold text-gray-900 mb-6">Your Cart</h1>
+      <div className="space-y-4">
+        {items.map((item) => (
+          <div 
+            key={item.productId} 
+            className="flex items-center justify-between bg-white p-4 rounded-xl shadow-sm"
+          >
+            <div>
+              <h3 className="font-medium text-gray-900">{item.name}</h3>
+              <p className="text-sm text-gray-500">
+                Size: {item.size} · Color: {item.color} · Qty: {item.quantity}
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <p className="font-semibold text-gray-900">
+                ${(item.price * item.quantity).toFixed(2)}
+              </p>
+              <button 
+                onClick={() => handleRemove(item.productId)}
+                className="text-sm text-red-500 hover:text-red-700"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
+        <p className="text-lg font-bold text-gray-900">Total: ${total.toFixed(2)}</p>
+        <button className="bg-lime-400 text-white font-bold px-6 py-2 rounded-md hover:bg-gray-900 transition">
+          Checkout
+        </button>
+      </div>
     </div>
   )
 }
