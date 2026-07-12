@@ -5,6 +5,7 @@ import Products from "./pages/Products"
 import ProductPage from "./pages/ProductsPage"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
+import MergeDemo from './pages/MergeDemo'
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
           <Route path="/cart" element={<Cart />} />
           <Route path="/products" element={<Products/>} />
           <Route path="/product/:id" element={<ProductPage />} />
+          <Route path="/merge-demo" element={<MergeDemo />} />
         </Routes>
       </main>
 

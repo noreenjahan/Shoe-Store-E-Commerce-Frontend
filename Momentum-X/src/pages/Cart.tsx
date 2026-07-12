@@ -1,11 +1,15 @@
 import { useCart } from '../context/CartContext'
+import { useCheckout } from '../context/CheckoutContext'
 
 const Cart = () => {
   const { items, total, sendMessage } = useCart()
+  const [state] = useCheckout()
 
   const handleRemove = (productId: string) => {
     sendMessage({ type: 'REMOVE_ITEM', payload: { productId } })
   }
+
+  const isBlocked = state.matches('pendingSync')
 
   if (items.length === 0) {
     return (
@@ -19,6 +23,13 @@ const Cart = () => {
   return (
     <div className="p-8">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Your Cart</h1>
+
+      {isBlocked && (
+        <div className="bg-amber-50 border border-amber-300 text-amber-800 text-sm rounded-lg p-3 mb-4">
+          Some items are still syncing. Checkout will unlock once you're back online.
+        </div>
+      )}
+
       <div className="space-y-4">
         {items.map((item) => (
           <div 
@@ -45,10 +56,18 @@ const Cart = () => {
           </div>
         ))}
       </div>
+
       <div className="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
         <p className="text-lg font-bold text-gray-900">Total: ${total.toFixed(2)}</p>
-        <button className="bg-lime-400 text-white font-bold px-6 py-2 rounded-md hover:bg-gray-900 transition">
-          Checkout
+        <button 
+          disabled={isBlocked}
+          className={`px-6 py-2 rounded-md transition ${
+            isBlocked 
+              ? 'bg-gray-300 text-gray-500 cursor-not-allowed' 
+              : 'bg-lime-400 text-white hover:bg-gray-900'
+          }`}
+        >
+          {isBlocked ? 'Syncing...' : 'Checkout'}
         </button>
       </div>
     </div>

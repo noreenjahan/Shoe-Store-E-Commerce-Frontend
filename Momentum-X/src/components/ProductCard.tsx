@@ -1,6 +1,8 @@
 import type { Product } from "../types/product";
 import { Link } from "react-router-dom";
 import {useCart} from "../context/CartContext";
+import { useCheckout } from '../context/CheckoutContext'
+
 interface ProductCardProps {
   product: Product;
 }
@@ -8,6 +10,7 @@ interface ProductCardProps {
 const ProductCard = ({ product }: ProductCardProps) => {
   const {sendMessage} = useCart();
 
+  const [, sendCheckoutEvent] = useCheckout()
   const handleBuyNow = async (e: React.MouseEvent) => {
   e.preventDefault()
 
@@ -20,20 +23,23 @@ const ProductCard = ({ product }: ProductCardProps) => {
     quantity: 1,
   }
 sendMessage({ type: 'ADD_ITEM', payload: cartItem })
-
+sendCheckoutEvent({ type: 'ITEM_ADDED' })
 try {
     const response = await fetch('/api/cart/add', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(cartItem),
     })
- if (response.ok) {
-    const result = await response.json()
-    console.log('Add to cart response:', result)
+    if (response.ok) {
+      const result = await response.json()
+      console.log('Add to cart response:', result)
+      if (result.queued) {
+        sendCheckoutEvent({ type: 'WENT_OFFLINE_QUEUED' })
+      }
+    }
+  } catch (error) {
+    console.error('Add to cart request failed entirely:', error)
   }
-} catch (error) {
-  console.error('Add to cart request failed entirely:', error)
-}
   }  
 return (
     <Link to={`/product/${product.id}`}>
